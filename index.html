@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a73e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GPay Clone">
+<title>GPay Clone</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a73e8;
+    --blue-dark: #1557b0;
+    --green: #34a853;
+    --red: #ea4335;
+    --yellow: #fbbc04;
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #e8eaed;
+    --shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px rgba(60,64,67,.15);
+    --shadow-sm: 0 1px 2px rgba(60,64,67,.3);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; min-height: 100vh; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* ─── HOME ─── */
+  #home {
+    background: var(--bg);
+  }
+
+  .home-header {
+    background: var(--surface);
+    padding: 16px 20px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .home-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .gpay-logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .gpay-logo span:nth-child(1) { color: var(--blue); }
+  .gpay-logo span:nth-child(2) { color: var(--red); }
+  .gpay-logo span:nth-child(3) { color: var(--yellow); }
+  .gpay-logo span:nth-child(4) { color: var(--blue); }
+  .gpay-logo span:nth-child(5) { color: var(--green); }
+  .gpay-logo span:nth-child(6) { color: var(--red); }
+  .gpay-logo-pay { font-size: 22px; color: var(--text); margin-left: 2px; }
+
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 500; font-size: 15px;
+    font-family: 'Google Sans', sans-serif;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border-radius: 24px;
+    padding: 10px 16px;
+    gap: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .search-bar svg { color: var(--text-secondary); flex-shrink: 0; }
+  .search-bar span { color: var(--text-secondary); font-size: 15px; }
+
+  /* Action Buttons */
+  .actions-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 20px 16px 8px;
+  }
+
+  .action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 4px;
+    border-radius: var(--radius);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .action-btn:active { background: rgba(0,0,0,0.05); }
+
+  .action-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .action-icon.scan { background: #e8f0fe; }
+  .action-icon.send { background: #e6f4ea; }
+  .action-icon.receive { background: #fce8e6; }
+  .action-icon.more { background: #fef3cd; }
+
+  .action-label {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Promotions */
+  .promo-banner {
+    margin: 8px 16px 16px;
+    background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+    border-radius: var(--radius);
+    padding: 16px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .promo-banner::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .promo-banner::before {
+    content: '';
+    position: absolute;
+    right: 20px; bottom: -30px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .promo-banner h3 { font-family: 'Google Sans', sans-serif; font-size: 15px; margin-bottom: 4px; }
+  .promo-banner p { font-size: 12px; opacity: 0.85; }
+
+  /* Section */
+  .section-title {
+    padding: 8px 20px 4px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* People row */
+  .people-row {
+    display: flex;
+    gap: 16px;
+    padding: 12px 20px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .people-row::-webkit-scrollbar { display: none; }
+
+  .person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .person-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 500;
+    color: white;
+    font-family: 'Google Sans', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .person-name {
+    font-size: 11px;
+    color: var(--text);
+    text-align: center;
+    max-width: 56px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Transactions */
+  .transactions-list {
+    background: var(--surface);
+    margin: 0 0 80px;
+  }
+
+  .txn-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .txn-item:active { background: var(--bg); }
+  .txn-item:last-child { border-bottom: none; }
+
+  .txn-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .txn-icon.sent { background: #fce8e6; }
+  .txn-icon.received { background: #e6f4ea; }
+  .txn-icon.scan { background: #e8f0fe; }
+
+  .txn-info { flex: 1; }
+  .txn-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .txn-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  .txn-amount { font-family: 'Google Sans', sans-serif; font-size: 15px; font-weight: 500; }
+  .txn-amount.sent { color: var(--text); }
+  .txn-amount.received { color: var(--green); }
+
+  /* ─── BOTTOM NAV ─── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 100;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 4px 14px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-item svg { transition: transform 0.15s; }
+  .nav-item.active svg { transform: scale(1.1); }
+
+  .nav-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .nav-item.active .nav-label { color: var(--blue); }
+
+  /* ─── SCAN SCREEN ─── */
+  #scan {
+    background: #000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 52px 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+  }
+
+  .scan-header h2 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 20px;
+    color: white;
+  }
+
+  .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+  }
+
+  .camera-view {
+    width: 100%; height: 100vh;
+    background: #111;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  .scan-frame {
+    width: 240px; height: 240px;
+    position: relative;
+  }
+
+  .scan-frame::before, .scan-frame::after {
+    content: '';
+    position: absolute;
+    width: 36px; height: 36px;
+    border-color: white;
+    border-style: solid;
+  }
+
+  .scan-frame::before {
+    top: 0; left: 0;
+    border-width: 3px 0 0 3px;
+    border-radius: 4px 0 0 0;
+  }
+
+  .scan-frame::after {
+    bottom: 0; right: 0;
+    border-width: 0 3px 3px 0;
+    border-radius: 0 0 4px 0;
+  }
+
+  .scan-frame-inner::before, .scan-frame-inner::after {
+    content: '';
+    position: absolute;
+    width: 36px; height: 36px;
+    border-color: white;
+    border-style: solid;
+  }
+
+  .scan-frame-inner::before {
+    top: 0; right: 0;
+    border-width: 3px 3px 0 0;
+    border-radius: 0 4px 0 0;
+  }
+
+  .scan-frame-inner::after {
+    bottom: 0; left: 0;
+    border-width: 0 0 3px 3px;
+    border-radius: 0 0 0 4px;
+  }
+
+  .scan-laser {
+    position: absolute;
+    left: 8px; right: 8px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--blue), transparent);
+    animation: scan-anim 2s ease-in-out infinite;
+    top: 0;
+  }
+
+  @keyframes scan-anim {
+    0% { top: 8px; opacity: 1; }
+    50% { top: calc(100% - 8px); opacity: 1; }
+    100% { top: 8px; opacity: 1; }
+  }
+
+  /* Fake QR grid */
+  .fake-qr {
+    position: absolute;
+    inset: 30px;
+    opacity: 0.05;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+  }
+
+  .fake-qr-cell {
+    border-radius: 1px;
+    background: white;
+  }
+
+  .scan-hint {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-top: 28px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .scan-actions {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px 20px 48px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .scan-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+  }
+
+  .scan-action-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: background 0.15s;
+  }
+
+  .scan-action-btn:active .scan-action-icon { background: rgba(255,255,255,0.25); }
+
+  .scan-action-label { font-size: 12px; opacity: 0.85; }
+
+  /* ─── PAYMENT MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+    animation: fadeIn 0.2s;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .payment-sheet {
+    background: var(--surface);
+    border-radius: 28px 28px 0 0;
+    width: 100%;
+    max-width: 430px;
+    padding: 0 0 48px;
+    animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .sheet-handle {
+    width: 36px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 12px auto 20px;
+  }
+
+  .merchant-info {
+    text-align: center;
+    padding: 0 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .merchant-logo {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+  }
+
+  .merchant-name {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .merchant-id {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .upi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Amount input */
+  .amount-section {
+    padding: 24px 24px 16px;
+  }
+
+  .amount-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .amount-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 8px;
+  }
+
+  .currency-symbol {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 32px;
+    color: var(--text-secondary);
+  }
+
+  .amount-input {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 40px;
+    border: none;
+    outline: none;
+    flex: 1;
+    color: var(--text);
+    background: transparent;
+    min-width: 0;
+  }
+
+  .amount-input::placeholder { color: var(--border); }
+
+  /* Quick amounts */
+  .quick-amounts {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 24px 20px;
+  }
+
+  .quick-amount-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--blue);
+    background: transparent;
+    color: var(--blue);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Google Sans', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .quick-amount-btn:active {
+    background: var(--blue);
+    color: white;
+  }
+
+  /* Pay button */
+  .pay-btn {
+    margin: 8px 24px 0;
+    width: calc(100% - 48px);
+    padding: 16px;
+    border-radius: 28px;
+    border: none;
+    background: linear-gradient(135deg, #1a73e8, #4285f4);
+    color: white;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 16px rgba(26,115,232,0.4);
+    transition: all 0.2s;
+  }
+
+  .pay-btn:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(26,115,232,0.3); }
+
+  .upi-lock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 0 24px;
+  }
+
+  /* ─── SUCCESS SCREEN ─── */
+  #success {
+    background: var(--surface);
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+  }
+
+  .success-anim {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    animation: successPop 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    box-shadow: 0 8px 32px rgba(52,168,83,0.35);
+  }
+
+  @keyframes successPop {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .success-checkmark {
+    width: 48px; height: 48px;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: drawCheck 0.5s ease 0.3s forwards;
+  }
+
+  @keyframes drawCheck {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .success-title {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .success-amount {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .success-to {
+    color: var(--text-secondary);
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .success-card {
+    width: 100%;
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .success-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .success-row:last-child { border-bottom: none; }
+  .success-row-label { color: var(--text-secondary); }
+  .success-row-value { font-weight: 500; color: var(--text); }
+
+  .success-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .success-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 28px;
+    border: none;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .success-btn.primary {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 4px 12px rgba(26,115,232,0.3);
+  }
+
+  .success-btn.secondary {
+    background: var(--bg);
+    color: var(--blue);
+    border: 1px solid var(--border);
+  }
+
+  /* ─── TRANSACTIONS SCREEN ─── */
+  #transactions {
+    background: var(--bg);
+  }
+
+  .screen-header {
+    background: var(--surface);
+    padding: 52px 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .screen-header h2 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 20px;
+    flex: 1;
+  }
+
+  .txn-full-list {
+    padding: 8px 0 80px;
+  }
+
+  .txn-date-group { padding: 16px 20px 4px; }
+  .txn-date-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .txn-full-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    gap: 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .txn-full-item:active { background: var(--bg); }
+
+  .txn-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  .txn-status-badge.success { background: #e6f4ea; color: var(--green); }
+  .txn-status-badge.pending { background: #fef3cd; color: #b5870c; }
+  .txn-status-badge.failed { background: #fce8e6; color: var(--red); }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 32px;
+    color: var(--text-secondary);
+  }
+
+  .empty-state-icon { font-size: 64px; margin-bottom: 16px; opacity: 0.4; }
+  .empty-state h3 { font-family: 'Google Sans', sans-serif; font-size: 18px; color: var(--text); margin-bottom: 8px; }
+  .empty-state p { font-size: 14px; line-height: 1.5; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%; transform: translateX(-50%);
+    background: #323232;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    max-width: 90vw;
+  }
+
+  .toast.show { opacity: 1; }
+
+  /* Ripple */
+  .ripple-container { position: relative; overflow: hidden; }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(26,115,232,0.2);
+    transform: scale(0);
+    animation: ripple 0.5s linear;
+    pointer-events: none;
+  }
+  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 300;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HOME SCREEN ─── -->
+<div id="home" class="screen active">
+  <div class="home-header">
+    <div class="home-header-top">
+      <div class="gpay-logo">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        <span class="gpay-logo-pay">Pay</span>
+      </div>
+      <div class="avatar">R</div>
+    </div>
+    <div class="search-bar">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <span>Search name, UPI ID or number</span>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions-row">
+    <button class="action-btn" onclick="showScan()">
+      <div class="action-icon scan">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#1a73e8" stroke-width="2">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+          <rect x="7" y="7" width="10" height="10" rx="1"/>
+          <rect x="9" y="9" width="6" height="6" fill="#1a73e8" stroke="none" rx="0.5"/>
+        </svg>
+      </div>
+      <span class="action-label">Scan &amp; Pay</span>
+    </button>
+    <button class="action-btn" onclick="showToast('Coming soon!')">
+      <div class="action-icon send">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#34a853" stroke-width="2">
+          <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </div>
+      <span class="action-label">Send Money</span>
+    </button>
+    <button class="action-btn" onclick="showToast('Coming soon!')">
+      <div class="action-icon receive">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#ea4335" stroke-width="2">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4 6-4-6M12 12V2"/>
+        </svg>
+      </div>
+      <span class="action-label">Request</span>
+    </button>
+    <button class="action-btn" onclick="showToast('Coming soon!')">
+      <div class="action-icon more">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#f9ab00" stroke-width="2">
+          <circle cx="12" cy="5" r="1" fill="#f9ab00"/><circle cx="12" cy="12" r="1" fill="#f9ab00"/><circle cx="12" cy="19" r="1" fill="#f9ab00"/>
+          <circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>
+        </svg>
+      </div>
+      <span class="action-label">More</span>
+    </button>
+  </div>
+
+  <!-- Promo -->
+  <div class="promo-banner" onclick="showToast('Offer applied! 🎉')">
+    <h3>🎁 Get ₹50 cashback</h3>
+    <p>Scan & Pay at any merchant today. T&C apply.</p>
+  </div>
+
+  <!-- People -->
+  <div class="section-title">People</div>
+  <div class="people-row" id="people-row">
+    <div class="person" onclick="quickPay('Rahul S.','rahuls@upi','👤','#4285f4')">
+      <div class="person-avatar" style="background:linear-gradient(135deg,#4285f4,#0d47a1)">R</div>
+      <span class="person-name">Rahul</span>
+    </div>
+    <div class="person" onclick="quickPay('Priya K.','priyak@upi','👤','#ea4335')">
+      <div class="person-avatar" style="background:linear-gradient(135deg,#ea4335,#b71c1c)">P</div>
+      <span class="person-name">Priya</span>
+    </div>
+    <div class="person" onclick="quickPay('Aman T.','amant@upi','👤','#34a853')">
+      <div class="person-avatar" style="background:linear-gradient(135deg,#34a853,#1b5e20)">A</div>
+      <span class="person-name">Aman</span>
+    </div>
+    <div class="person" onclick="quickPay('Sneha R.','snehar@upi','👤','#fbbc04')">
+      <div class="person-avatar" style="background:linear-gradient(135deg,#fbbc04,#e65100)">S</div>
+      <span class="person-name">Sneha</span>
+    </div>
+    <div class="person" onclick="quickPay('Vikram M.','vikramm@upi','👤','#9c27b0')">
+      <div class="person-avatar" style="background:linear-gradient(135deg,#9c27b0,#4a148c)">V</div>
+      <span class="person-name">Vikram</span>
+    </div>
+  </div>
+
+  <!-- Transactions preview -->
+  <div class="section-title">Recent</div>
+  <div class="transactions-list" id="home-txn-list">
+    <div class="empty-state" style="padding:40px 20px">
+      <div style="font-size:40px;margin-bottom:8px;">💳</div>
+      <p style="font-size:13px;color:var(--text-secondary)">No recent transactions. Scan to pay!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SCAN SCREEN ─── -->
+<div id="scan" class="screen">
+  <div class="scan-header">
+    <button class="icon-btn" onclick="showScreen('home')">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <h2>Scan QR Code</h2>
+    <button class="icon-btn" onclick="showToast('Flash: on')">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="camera-view">
+    <!-- Fake camera bg -->
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, #1a1a2e 0%, #000 100%);opacity:0.95;"></div>
+
+    <!-- Scan frame -->
+    <div class="scan-frame ripple-container" id="scan-frame-el">
+      <div class="scan-frame-inner"></div>
+      <div class="scan-laser"></div>
+      <div class="fake-qr" id="fake-qr"></div>
+    </div>
+
+    <p class="scan-hint">Point camera at a QR code<br>or UPI QR to pay</p>
+  </div>
+
+  <div class="scan-actions">
+    <button class="scan-action-btn" onclick="showToast('Gallery opened')">
+      <div class="scan-action-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="white" stroke="none"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <span class="scan-action-label">Gallery</span>
+    </button>
+
+    <button class="scan-action-btn" onclick="simulateScan()">
+      <div class="scan-action-icon" style="background:rgba(26,115,232,0.5);border-color:rgba(26,115,232,0.6)">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+          <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+        </svg>
+      </div>
+      <span class="scan-action-label">Demo Scan</span>
+    </button>
+
+    <button class="scan-action-btn" onclick="showToast('UPI ID input')">
+      <div class="scan-action-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+        </svg>
+      </div>
+      <span class="scan-action-label">Enter UPI ID</span>
+    </button>
+  </div>
+</div>
+
+<!-- ─── SUCCESS SCREEN ─── -->
+<div id="success" class="screen">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="success-anim">
+    <svg class="success-checkmark" viewBox="0 0 48 48">
+      <polyline points="8,24 20,36 40,14"/>
+    </svg>
+  </div>
+  <div class="success-title">Payment Successful!</div>
+  <div class="success-amount" id="success-amount">₹0</div>
+  <div class="success-to" id="success-to">Paid to —</div>
+
+  <div class="success-card">
+    <div class="success-row">
+      <span class="success-row-label">To</span>
+      <span class="success-row-value" id="sr-merchant">—</span>
+    </div>
+    <div class="success-row">
+      <span class="success-row-label">UPI ID</span>
+      <span class="success-row-value" id="sr-upi">—</span>
+    </div>
+    <div class="success-row">
+      <span class="success-row-label">Amount</span>
+      <span class="success-row-value" id="sr-amount">—</span>
+    </div>
+    <div class="success-row">
+      <span class="success-row-label">Date & Time</span>
+      <span class="success-row-value" id="sr-date">—</span>
+    </div>
+    <div class="success-row">
+      <span class="success-row-label">Transaction ID</span>
+      <span class="success-row-value" id="sr-txnid" style="font-size:12px;font-family:monospace">—</span>
+    </div>
+    <div class="success-row">
+      <span class="success-row-label">Status</span>
+      <span class="txn-status-badge success">✓ Success</span>
+    </div>
+  </div>
+
+  <div class="success-actions">
+    <button class="success-btn secondary" onclick="showScreen('transactions')">View History</button>
+    <button class="success-btn primary" onclick="showScan()">Pay Again</button>
+  </div>
+</div>
+
+<!-- ─── TRANSACTIONS SCREEN ─── -->
+<div id="transactions" class="screen">
+  <div class="screen-header">
+    <h2>Transaction History</h2>
+    <button class="icon-btn" style="background:var(--bg);color:var(--text)" onclick="showToast('Filter options')">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>
+      </svg>
+    </button>
+  </div>
+  <div class="txn-full-list" id="full-txn-list"></div>
+</div>
+
+<!-- ─── BOTTOM NAV ─── -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="nav-item active" onclick="showScreen('home')">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1a73e8" stroke-width="2">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    <span class="nav-label" style="color:var(--blue)">Home</span>
+  </button>
+  <button class="nav-item" onclick="showScan()">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+      <rect x="7" y="7" width="10" height="10" rx="1"/>
+    </svg>
+    <span class="nav-label">Scan</span>
+  </button>
+  <button class="nav-item" onclick="showScreen('transactions')">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>
+    </svg>
+    <span class="nav-label">History</span>
+  </button>
+  <button class="nav-item" onclick="showToast('Profile coming soon!')">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+    <span class="nav-label">Profile</span>
+  </button>
+</nav>
+
+<!-- ─── PAYMENT MODAL ─── -->
+<div class="modal-overlay" id="payment-modal">
+  <div class="payment-sheet">
+    <div class="sheet-handle"></div>
+    <div class="merchant-info">
+      <div class="merchant-logo" id="modal-logo">🏪</div>
+      <div class="merchant-name" id="modal-merchant-name">Merchant</div>
+      <div class="merchant-id" id="modal-merchant-upi">upi@merchant</div>
+      <div class="upi-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        UPI Verified Merchant
+      </div>
+    </div>
+
+    <div class="amount-section">
+      <div class="amount-label">Enter amount</div>
+      <div class="amount-input-row">
+        <span class="currency-symbol">₹</span>
+        <input type="number" class="amount-input" id="amount-input" placeholder="0" min="1" max="100000">
+      </div>
+    </div>
+
+    <div class="quick-amounts">
+      <button class="quick-amount-btn" onclick="setAmount(50)">₹50</button>
+      <button class="quick-amount-btn" onclick="setAmount(100)">₹100</button>
+      <button class="quick-amount-btn" onclick="setAmount(200)">₹200</button>
+      <button class="quick-amount-btn" onclick="setAmount(500)">₹500</button>
+      <button class="quick-amount-btn" onclick="setAmount(1000)">₹1000</button>
+    </div>
+
+    <button class="pay-btn" onclick="processPayment()">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+        <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+      </svg>
+      Pay Now
+    </button>
+
+    <div class="upi-lock">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Secured by UPI · Bank-grade encryption
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───
+let transactions = JSON.parse(localStorage.getItem('gpay_txns') || '[]');
+let currentMerchant = null;
+
+// Demo merchants for scan simulation
+const demoMerchants = [
+  { name: 'Sharma Kirana Store', upi: 'sharmakirana@okaxis', emoji: '🛒', color: 'linear-gradient(135deg,#34a853,#1b5e20)' },
+  { name: 'Raj Coffee House', upi: 'rajcoffee@ybl', emoji: '☕', color: 'linear-gradient(135deg,#8d4e1e,#4e2c0e)' },
+  { name: 'Quick Mart', upi: 'quickmart@paytm', emoji: '🏪', color: 'linear-gradient(135deg,#1a73e8,#0d47a1)' },
+  { name: 'Bite & Bytes Cafe', upi: 'bitebytes@upi', emoji: '🍔', color: 'linear-gradient(135deg,#ea4335,#b71c1c)' },
+  { name: 'Green Basket Organic', upi: 'greenbasket@okicici', emoji: '🥗', color: 'linear-gradient(135deg,#00897b,#004d40)' },
+  { name: 'Shree Medicals', upi: 'shreemedicals@upi', emoji: '💊', color: 'linear-gradient(135deg,#9c27b0,#4a148c)' },
+];
+
+// ─── SCREEN NAVIGATION ───
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.remove('active');
+    n.querySelector('.nav-label').style.color = '';
+  });
+
+  const navMap = { home: 0, scan: 1, transactions: 2 };
+  if (navMap[id] !== undefined) {
+    const navItem = document.querySelectorAll('.nav-item')[navMap[id]];
+    navItem.classList.add('active');
+    navItem.querySelector('.nav-label').style.color = 'var(--blue)';
+    navItem.querySelector('svg').setAttribute('stroke', '#1a73e8');
+  }
+
+  // Hide nav on scan/success
+  document.getElementById('bottom-nav').style.display =
+    (id === 'scan' || id === 'success') ? 'none' : 'flex';
+
+  if (id === 'transactions') renderTransactions();
+  if (id === 'home') renderHomeTransactions();
+}
+
+function showScan() {
+  showScreen('scan');
+  buildFakeQR();
+}
+
+// ─── FAKE QR ───
+function buildFakeQR() {
+  const grid = document.getElementById('fake-qr');
+  grid.innerHTML = '';
+  for (let i = 0; i < 100; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'fake-qr-cell';
+    cell.style.opacity = Math.random() > 0.4 ? '1' : '0';
+    grid.appendChild(cell);
+  }
+}
+
+// ─── SIMULATE SCAN ───
+function simulateScan() {
+  const merchant = demoMerchants[Math.floor(Math.random() * demoMerchants.length)];
+  currentMerchant = merchant;
+
+  // Flash effect
+  const frame = document.getElementById('scan-frame-el');
+  frame.style.boxShadow = '0 0 0 3px #34a853';
+  setTimeout(() => frame.style.boxShadow = '', 600);
+
+  showToast('✓ QR Code detected!');
+  setTimeout(() => openPaymentModal(merchant), 600);
+}
+
+function quickPay(name, upi, emoji, color) {
+  currentMerchant = { name, upi, emoji: emoji || name[0], color: `linear-gradient(135deg, ${color}, ${color}dd)` };
+  openPaymentModal(currentMerchant);
+}
+
+// ─── PAYMENT MODAL ───
+function openPaymentModal(merchant) {
+  document.getElementById('modal-merchant-name').textContent = merchant.name;
+  document.getElementById('modal-merchant-upi').textContent = merchant.upi;
+  const logo = document.getElementById('modal-logo');
+  logo.textContent = merchant.emoji;
+  logo.style.background = merchant.color;
+  document.getElementById('amount-input').value = '';
+  document.getElementById('payment-modal').classList.add('active');
+}
+
+function closePaymentModal() {
+  document.getElementById('payment-modal').classList.remove('active');
+}
+
+// Close on overlay click
+document.getElementById('payment-modal').addEventListener('click', function(e) {
+  if (e.target === this) closePaymentModal();
+});
+
+function setAmount(val) {
+  document.getElementById('amount-input').value = val;
+  document.getElementById('amount-input').focus();
+}
+
+// ─── PROCESS PAYMENT ───
+function processPayment() {
+  const amountInput = document.getElementById('amount-input').value;
+  const amount = parseFloat(amountInput);
+
+  if (!amount || amount <= 0) {
+    showToast('Please enter a valid amount');
+    document.getElementById('amount-input').focus();
+    return;
+  }
+
+  if (amount > 100000) {
+    showToast('Amount exceeds daily limit ₹1,00,000');
+    return;
+  }
+
+  const merchant = currentMerchant;
+  const now = new Date();
+  const txnId = 'TXN' + Date.now().toString().slice(-10).toUpperCase();
+
+  const txn = {
+    id: txnId,
+    merchant: merchant.name,
+    upi: merchant.upi,
+    emoji: merchant.emoji,
+    color: merchant.color,
+    amount: amount,
+    date: now.toISOString(),
+    status: 'success',
+    type: 'scan'
+  };
+
+  transactions.unshift(txn);
+  localStorage.setItem('gpay_txns', JSON.stringify(transactions));
+
+  closePaymentModal();
+
+  // Show success
+  showSuccessScreen(txn);
+}
+
+// ─── SUCCESS SCREEN ───
+function showSuccessScreen(txn) {
+  const now = new Date(txn.date);
+  const dateStr = now.toLocaleString('en-IN', {
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hour12: true
+  });
+
+  document.getElementById('success-amount').textContent = '₹' + txn.amount.toLocaleString('en-IN');
+  document.getElementById('success-to').textContent = 'Paid to ' + txn.merchant;
+  document.getElementById('sr-merchant').textContent = txn.merchant;
+  document.getElementById('sr-upi').textContent = txn.upi;
+  document.getElementById('sr-amount').textContent = '₹' + txn.amount.toLocaleString('en-IN');
+  document.getElementById('sr-date').textContent = dateStr;
+  document.getElementById('sr-txnid').textContent = txn.id;
+
+  showScreen('success');
+  launchConfetti();
+}
+
+// ─── CONFETTI ───
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#1a73e8','#34a853','#ea4335','#fbbc04','#9c27b0','#00bcd4'];
+  const particles = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -10,
+    r: Math.random() * 6 + 3,
+    d: Math.random() * 80 + 20,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    tilt: Math.random() * 10 - 10,
+    tiltAngleInc: (Math.random() * 0.07) + 0.05,
+    tiltAngle: 0
+  }));
+
+  let angle = 0;
+  let frame = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    angle += 0.01;
+    frame++;
+
+    particles.forEach(p => {
+      p.tiltAngle += p.tiltAngleInc;
+      p.y += (Math.cos(angle + p.d) + 2.5);
+      p.x += Math.sin(angle) * 1.5;
+      p.tilt = Math.sin(p.tiltAngle) * 12;
+
+      ctx.beginPath();
+      ctx.lineWidth = p.r / 2;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
+      ctx.stroke();
+    });
+
+    if (frame < 150) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  draw();
+}
+
+// ─── RENDER TRANSACTIONS ───
+function renderTransactions() {
+  const list = document.getElementById('full-txn-list');
+
+  if (transactions.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">📋</div>
+        <h3>No transactions yet</h3>
+        <p>Your payment history will appear here after you complete a payment.</p>
+      </div>`;
+    return;
+  }
+
+  // Group by date
+  const groups = {};
+  transactions.forEach(txn => {
+    const date = new Date(txn.date);
+    const key = date.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(txn);
+  });
+
+  list.innerHTML = Object.entries(groups).map(([date, txns]) => `
+    <div class="txn-date-group">
+      <div class="txn-date-label">${date}</div>
+    </div>
+    ${txns.map(txn => {
+      const time = new Date(txn.date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+      return `
+        <div class="txn-full-item" onclick="showToast('Txn ID: ${txn.id}')">
+          <div class="txn-icon scan" style="background:${getEmojiBackground(txn.color)};font-size:22px;line-height:44px;text-align:center;">
+            ${txn.emoji}
+          </div>
+          <div class="txn-info">
+            <div class="txn-name">${txn.merchant}</div>
+            <div class="txn-meta">${txn.upi}</div>
+            <div class="txn-meta">${time} · Scan & Pay</div>
+            <span class="txn-status-badge success">✓ Success</span>
+          </div>
+          <div>
+            <div class="txn-amount sent">-₹${txn.amount.toLocaleString('en-IN')}</div>
+          </div>
+        </div>`;
+    }).join('')}
+  `).join('');
+}
+
+function getEmojiBackground(color) {
+  return color.replace('linear-gradient(135deg,', '').split(',')[0].trim() + '22';
+}
+
+function renderHomeTransactions() {
+  const list = document.getElementById('home-txn-list');
+  if (transactions.length === 0) {
+    list.innerHTML = `<div class="empty-state" style="padding:40px 20px"><div style="font-size:40px;margin-bottom:8px;">💳</div><p style="font-size:13px;color:var(--text-secondary)">No recent transactions. Scan to pay!</p></div>`;
+    return;
+  }
+
+  list.innerHTML = transactions.slice(0, 5).map(txn => {
+    const date = new Date(txn.date);
+    const dateStr = date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+    return `
+      <div class="txn-item" onclick="showToast('Txn: ${txn.id}')">
+        <div class="txn-icon scan" style="font-size:20px;line-height:44px;text-align:center;background:${getEmojiBackground(txn.color)}">
+          ${txn.emoji}
+        </div>
+        <div class="txn-info">
+          <div class="txn-name">${txn.merchant}</div>
+          <div class="txn-meta">${dateStr} · Scan & Pay</div>
+        </div>
+        <div class="txn-amount sent">-₹${txn.amount.toLocaleString('en-IN')}</div>
+      </div>`;
+  }).join('');
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ───
+renderHomeTransactions();
+buildFakeQR();
+</script>
+</body>
+</html>
